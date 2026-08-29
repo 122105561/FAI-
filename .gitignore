@@ -1,0 +1,16 @@
+.venv/
+.venv-win/
+__pycache__/
+*.pyc
+.DS_Store
+config.json
+.agnes_config.json
+test_data/sample_scanned.pdf
+build/
+dist/
+*.spec.bak
+build_windows.log
+reference_repos/
+FAI标注提取工具.app/
+*.zip
+*Measurement  Report_*

@@ -1,0 +1,38 @@
+FAI 全尺寸检验标注提取工具 —— Windows 打包说明
+==================================================
+
+一、准备（一次性）
+1. 准备一台 Windows 10 / 11 电脑，需联网。
+2. 安装 Python（3.9 ~ 3.12）：
+   官网 https://www.python.org/downloads/ 下载后安装，
+   ⚠ 安装第一步务必勾选 "Add Python to PATH"。
+3. （可选，仅扫描图纸中文 OCR 需要）安装 OCR 中文语言包：
+   「设置 → 时间和语言 → 语言」添加"简体中文"，
+   或用管理员 PowerShell 执行：
+   Add-WindowsCapability -Online -Name "Language.OCR~~~zh-Hans~0.0.1.0"
+
+二、打包
+1. 把压缩包解压到一个简单路径，例如  C:\FAI_Build
+   （建议路径不含中文和空格，避免个别工具报错）。
+2. 双击  build_windows.bat
+3. 等待自动完成（首次需联网下载依赖，约 5~10 分钟；打包约 3~5 分钟）。
+   进度写在同一目录的 build_windows.log 里。
+
+三、拿到 exe
+1. 打包成功后会自动弹出 dist 文件夹。
+2. 最终产物在：
+   dist\FAI全尺寸检验标注提取工具\
+   里面  FAI全尺寸检验标注提取工具.exe  即主程序。
+3. 把整个  FAI全尺寸检验标注提取工具  文件夹拷到其他电脑即可使用，
+   （目标电脑无需安装 Python）。
+
+四、常见问题
+- 提示 "Python not found"：没装 Python，或安装时没勾选 Add to PATH，
+  重装并勾选即可。
+- 打包失败 / 找不到 exe：打开同一目录的 build_windows.log，看最后几行报错。
+- exe 双击没反应：右键 → 以管理员身份运行试试；或查看程序日志
+  （FAI 工具会在用户目录下写日志）。
+- 想改程序名：编辑 fai_tool.spec 里两处 name 和 COLLECT 的 name 后重新打包。
+
+提示：打包前可先在 Windows 上双击 build_windows.bat 旁边的
+test_data\sample_drawing.pdf 无法预览（那是 PDF），打包完成后用 exe 打开它验证识别。

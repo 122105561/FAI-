@@ -1,0 +1,32 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:          # 在 GitHub 网页上手动点「Run workflow」
+  push:
+    branches: [main, master]  # 推送到 main/master 时也自动打包
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements_win.txt
+
+      - name: Build with PyInstaller
+        run: pyinstaller --noconfirm fai_tool.spec
+
+      - name: Upload EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FAI-Windows-EXE
+          path: dist/FAI全尺寸检验标注提取工具/
